@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaptionX Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display&family=Dancing+Script&family=Inter:wght@400;700;900&family=League+Spartan:wght@700;900&family=Montserrat:wght@400;700;900&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@400;700;900&family=Raleway:wght@600;800&family=Roboto:wght@400;700&family=Teko:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaf7ff;color:#194768;font-family:Inter,Arial}
+header{padding:17px;background:white;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d2eafa;position:sticky;top:0;z-index:5}
+.logo{font-size:21px;font-weight:900;color:#168bd0}
+.private{font-size:10px;color:#39789e;background:#e8f6ff;padding:7px;border-radius:20px}
+main{max-width:1100px;margin:auto;padding:17px}
+h1{font-size:26px}h2{font-size:17px;margin-top:0}
+.panel{background:white;border:1px solid #d2eafa;border-radius:16px;padding:17px;margin:15px 0;box-shadow:0 5px 20px #468cb41a}
+label{display:block;color:#507d98;font-size:12px;margin:13px 0 7px}
+input,select,textarea{width:100%;padding:11px;background:#f3faff;border:1px solid #c9e4f3;color:#194768;border-radius:9px;font:inherit}
+input[type=color]{height:42px;padding:3px}
+input[type=range]{padding:0;accent-color:#249cdb}
+button{border:0;border-radius:9px;padding:12px;background:#249cdb;color:white;font-weight:700;cursor:pointer}
+.secondary{background:#e8f5ff;color:#246487;border:1px solid #c9e5f5}
+.upload{border:2px dashed #85c9eb;border-radius:13px;background:#f3faff;padding:20px;text-align:center}
+#screen{background:linear-gradient(145deg,#d9f0ff,#b9e3fa);border:1px solid #c0e1f3;border-radius:13px;aspect-ratio:9/16;max-height:490px;margin-top:14px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#preview{width:100%;height:100%;object-fit:contain;position:absolute}
+#caption{position:absolute;bottom:15%;left:5%;width:90%;text-align:center;font-size:26px;font-weight:900;color:white;text-shadow:2px 3px 5px #1d4058;z-index:2;overflow-wrap:anywhere;padding:5px}
+.placeholder{color:#4684a8;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.fontcard{padding:13px 5px;background:#edf8ff;border:1px solid #d1eafa;border-radius:10px;color:#245b7e;text-align:center;cursor:pointer}
+.fontcard.active{border:2px solid #249cdb;background:#d9f1ff}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.presets button{background:#edf8ff;color:#286487;border:1px solid #d2eafa}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1}
+.note{font-size:11px;color:#648ba4;line-height:1.6}
+.switch{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #e3eff7;font-size:12px}
+.switch input{width:18px}
+footer{text-align:center;color:#7196ae;font-size:11px;padding:20px}
+@media(min-width:720px){.workspace{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;align-items:start}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">CAPTIONX STUDIO</div>
+<div class="private">🔒 PRIVATE EDITION</div>
+</header>
+
+<main>
+<h1>Creative Video Studio ✨</h1>
+<p class="note">Your video. Your style. Your captions.</p>
+
+<div class="workspace">
+<div>
+
+<section class="panel">
+<h2>🎬 Upload Video</h2>
+<div class="upload">
+<p style="font-size:30px">📁</p>
+<p>Select your video</p>
+<input type="file" id="videoFile" accept="video/*">
+</div>
+<div id="screen">
+<video id="preview" controls playsinline hidden></video>
+<div id="empty" class="placeholder">▶<br>Video Preview</div>
+<div id="caption">Your captions here ✨</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>✍️ Caption Editor</h2>
+<label>Write your captions</label>
+<textarea id="words" rows="4">Bhai aaj hum kuch naya karne wale hain! 🔥</textarea>
+<div class="actions">
+<button onclick="update()">Update Preview</button>
+<button class="secondary" onclick="clearText()">Clear</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>🎨 Caption Presets</h2>
+<div class="presets">
+<button onclick="preset('viral')"><b style="font-family:Anton">VIRAL BOLD</b><br><small>Heavy style</small></button>
+<button onclick="preset('cinema')"><b style="font-family:'Cormorant Garamond'">Cinematic Soul</b><br><small>Elegant style</small></button>
+<button onclick="preset('neon')"><b style="color:#0099dd">NEON GLOW</b><br><small>Glow style</small></button>
+<button onclick="preset('minimal')"><b>MINIMAL</b><br><small>Clean style</small></button>
+<button onclick="preset('aesthetic')"><b style="font-family:'Dancing Script'">Aesthetic</b><br><small>Signature style</small></button>
+<button onclick="preset('yellow')"><b style="color:#d39a00">HIGHLIGHT</b><br><small>Yellow style</small></button>
+</div>
+</section>
+
+</div>
+
+<div>
+<section class="panel">
+<h2>🔤 Professional Font Library</h2>
+<div class="grid" id="fontGrid"></div>
+<label>Upload custom font</label>
+<input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2">
+<p class="note">Upload your own Brittany Signature, Allura or other font files.</p>
+</section>
+
+<section class="panel">
+<h2>🖌️ Style Controls</h2>
+<div class="row">
+<div><label>Text colour</label><input type="color" id="color" value="#ffffff"></div>
+<div><label>Highlight colour</label><input type="color" id="highlight" value="#ffe33b"></div>
+<div><label>Outline colour</label><input type="color" id="outline" value="#173b55"></div>
+<div><label>Background colour</label><input type="color" id="bg" value="#173b55"></div>
+</div>
+
+<label>Font size</label>
+<input type="range" id="size" min="12" max="60" value="26">
+
+<label>Caption position</label>
+<select id="position">
+<option value="15%">Bottom</option>
+<option value="45%">Center</option>
+<option value="80%">Top</option>
+</select>
+
+<label>Text weight</label>
+<select id="weight">
+<option value="900">Extra Bold</option>
+<option value="700">Bold</option>
+<option value="400">Regular</option>
+</select>
+
+<label>Animation</label>
+<select id="animation">
+<option value="none">None</option>
+<option value="pop">Pop In</option>
+<option value="fade">Fade In</option>
+<option value="bounce">Bounce</option>
+</select>
+
+<div class="switch">Bold <input type="checkbox" id="bold" checked></div>
+<div class="switch">Italic <input type="checkbox" id="italic"></div>
+<div class="switch">Text background <input type="checkbox" id="background"></div>
+<div class="switch">Neon glow <input type="checkbox" id="glow"></div>
+</section>
+
+<section class="panel">
+<h2>📤 Export Captions</h2>
+<button style="width:100%" onclick="downloadSRT()">Download SRT</button>
+<button class="secondary" style="width:100%;margin-top:9px" onclick="copyText()">Copy Text</button>
+<p class="note">SRT currently uses basic estimated timing. AI timestamps will be added with the transcription engine.</p>
+</section>
+
+<section class="panel">
+<h2>🚀 Next Development</h2>
+<p>✓ Sky Blue interface</p>
+<p>✓ Font selection</p>
+<p>✓ Custom font upload</p>
+<p>✓ Video preview</p>
+<p>○ Hinglish AI transcription</p>
+<p>○ Word-by-word timing</p>
+<p>○ Animated MP4 export</p>
+</section>
+</div>
+</div>
+</main>
+
+<footer>CAPTIONX STUDIO · PERSONAL EDITION</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let fontList=[
+"Montserrat","Poppins","Anton","Bebas Neue","Oswald",
+"League Spartan","Inter","Roboto","Teko","Raleway",
+"Playfair Display","Cormorant Garamond","DM Serif Display",
+"Dancing Script","Arial","Georgia","Verdana","Times New Roman",
+"Impact","Trebuchet MS","Allura","Great Vibes",
+"Sacramento","Caveat","Permanent Marker"
+];
+let selected="Montserrat";
+let customUrl=null;
+
+function buildFonts(){
+$("fontGrid").innerHTML="";
+fontList.forEach(name=>{
+let b=document.createElement("button");
+b.className="fontcard"+(selected===name?" active":"");
+b.textContent=name;
+b.style.fontFamily='"'+name+'",cursive';
+b.onclick=()=>{
+selected=name;
+buildFonts();
+update();
+};
+$("fontGrid").appendChild(b);
+});
+}
+buildFonts();
+
+function update(){
+let c=$("caption");
+c.textContent=$("words").value||"Your captions here";
+c.style.fontFamily='"'+selected+'",cursive';
+c.style.fontSize=$("size").value+"px";
+c.style.color=$("color").value;
+c.style.fontWeight=$("bold").checked?"900":$("weight").value;
+c.style.fontStyle=$("italic").checked?"italic":"normal";
+c.style.bottom=$("position").value;
+c.style.background=$("background").checked?
+$("bg").value+"dd":"transparent";
+c.style.borderRadius="8px";
+c.style.textShadow=$("glow").checked?
+"0 0 8px "+$("highlight").value+",0 0 20px "+$("highlight").value:
+"2px 3px 5px #173b55";
+c.style.animation="none";
+let a=$("animation").value;
+if(a!=="none"){
+c.style.animation=a+" .6s ease";
+}
+}
+function clearText(){$("words").value="";update()}
+function preset(type){
+let styles={
+viral:["Anton","#ffffff","#173b55"],
+cinema:["Cormorant Garamond","#ffffff","#222222"],
+neon:["Montserrat","#00dfff","#062b46"],
+minimal:["Inter","#ffffff","#173b55"],
+aesthetic:["Dancing Script","#ffffff","#173b55"],
+yellow:["Anton","#ffe33b","#222222"]
+};
+let s=styles[type];
+selected=s[0];
+$("color").value=s[1];
+$("outline").value=s[2];
+$("bold").checked=true;
+buildFonts();
+update();
+}
+["words","size","color","highlight","outline","bg","position","weight","bold","italic","background","glow","animation"].forEach(id=>{
+$(id).addEventListener("input",update);
+$(id).addEventListener("change",update);
+});
+$("videoFile").addEventListener("change",function(){
+let file=this.files[0];
+if(!file)return;
+let url=URL.createObjectURL(file);
+$("preview").src=url;
+$("preview").hidden=false;
+$("empty").hidden=true;
+});
+$("fontFile").addEventListener("change",async function(){
+let file=this.files[0];
+if(!file)return;
+let name=file.name.replace(/\.[^.]+$/,"").replace(/[^a-zA-Z0-9]/g,"");
+let url=URL.createObjectURL(file);
+try{
+let f=new FontFace(name,"url("+url+")");
+await f.load();
+document.fonts.add(f);
+fontList.push(name);
+selected=name;
+buildFonts();
+update();
+alert("Font added successfully!");
+}catch(e){alert("This font could not be loaded. Try another TTF or OTF file.");}
+});
+function copyText(){
+let text=$("words").value;
+if(navigator.clipboard){
+navigator.clipboard.writeText(text).then(()=>alert("Copied!"));
+}else{alert("Clipboard unavailable in this browser.");}
+}
+function downloadSRT(){
+let text=$("words").value.trim();
+if(!text){alert("Write a caption first.");return}
+let srt="1\n00:00:00,000 --> 00:00:05,000\n"+text+"\n";
+let blob=new Blob([srt],{type:"text/plain"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;
+a.download="CaptionX-Subtitles.srt";
+a.click();
+URL.revokeObjectURL(url);
+}
+update();
+</script>
+</body>
+</html>
